@@ -14,6 +14,7 @@ import AadhaarVerification from './pages/AadhaarVerification';
 import InfluencerRegistrations from './pages/InfluencerRegistrations';
 import PronitesRegistrations from './pages/PronitesRegistrations';
 import AddPoints from './pages/AddPoints';
+import IapRegistrations from './pages/IapRegistrations';
 import Sidebar from './components/Sidebar';
 import { api } from './api';
 
@@ -31,8 +32,8 @@ import { api } from './api';
 // 'acco' (accommodation registrations, hospitality's sheet) follows the same rule,
 // and so does 'cl' (Contingent Leader applications from the /cl portal).
 const PAGES_BY_ROLE = {
-  superadmin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'multicity', 'compi-portal', 'pronites', 'points'],
-  admin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer'],
+  superadmin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'multicity', 'compi-portal', 'pronites', 'points', 'iap'],
+  admin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'iap'],
   coordinator: ['submissions'],
   // compi and informal open the SAME page. They are not the same data: the
   // backend scopes every multicity query by role, so compi gets everything
@@ -61,6 +62,8 @@ const PAGES_BY_ROLE = {
   // The points team: adding points by MI number, and nothing else — no
   // registrations, counts or exports.
   points: ['points'],
+  // The Indigo Art Project team: the IAP registrations and nothing else.
+  iap: ['iap'],
 };
 
 const PAGE_TITLES = {
@@ -79,6 +82,7 @@ const PAGE_TITLES = {
   'compi-portal': '🏆 Competitions Portal Registrations',
   pronites:    '🎸 Livewire + Soulstrings Registrations',
   points:      '➕ Add Points',
+  iap:         '🎨 IAP Registrations',
 };
 
 const ROLE_LABELS = {
@@ -92,6 +96,7 @@ const ROLE_LABELS = {
   vogue: 'Vogue',
   pronites: 'Pronites',
   points: 'Points',
+  iap: 'IAP',
 };
 
 export default function App() {
@@ -239,6 +244,7 @@ export default function App() {
           {page === 'compi-portal' && <CompiPortalRegistrations />}
           {page === 'pronites' && <PronitesRegistrations />}
           {page === 'points' && <AddPoints />}
+          {page === 'iap' && <IapRegistrations />}
         </div>
       </main>
     </div>

@@ -363,6 +363,22 @@ export const api = {
     return handleResponse(res);
   },
 
+  // ── Indigo Art Project (IAP) registrations (admin + superadmin + iap) ──
+  // Read-only: a searchable list and a CSV export. 403 for every other role.
+  getIapRegistrations: (page = 1, search = '') => {
+    const params = new URLSearchParams({ page, limit: 50 });
+    if (search) params.set('search', search);
+    return fetch(`${BASE_URL}/iap-registrations?${params}`, {
+      headers: headers(),
+    }).then(handleResponse);
+  },
+
+  exportIapRegistrations: (search = '') => {
+    const params = new URLSearchParams();
+    if (search) params.set('search', search);
+    return fetchBlob(`${BASE_URL}/iap-registrations/export?${params}`);
+  },
+
   // ── Livewire + Soulstrings registrations (superadmin + pronites) ──────
   // Read-only. 403 for every other role. Filters: event / round / search.
   getPronitesRegistrations: (page = 1, filters = {}) => {
