@@ -329,7 +329,7 @@ function TaskForm({ genres, editingTask, onCreated, onUpdated, onCancelEdit }) {
   );
 }
 
-export default function Tasks() {
+export default function Tasks({ canManage = true }) {
   const [tasks, setTasks] = useState([]);
   const [genres, setGenres] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -477,6 +477,7 @@ export default function Tasks() {
                       )}
                     </td>
                     <td className="px-4 py-3 pr-6 text-right whitespace-nowrap">
+                      {canManage && (<>
                       <button
                         onClick={() => setEditingTask(task)}
                         className="text-slate-500 hover:text-indigo-400 transition-colors p-1.5"
@@ -500,6 +501,7 @@ export default function Tasks() {
                           </svg>
                         )}
                       </button>
+                      </>)}
                     </td>
                   </tr>
                 ))}

@@ -59,9 +59,10 @@ const PAGES_BY_ROLE = {
   vogue: ['compi-portal'],
   // The Pronites team: Livewire + Soulstrings registrations and nothing else.
   pronites: ['pronites'],
-  // The points team: adding points by MI number, and nothing else — no
-  // registrations, counts or exports.
-  points: ['points'],
+  // The points team: adding points by MI number, plus adding new tasks
+  // (edit/delete of existing tasks stays admin-only) — no registrations,
+  // counts or exports.
+  points: ['points', 'tasks'],
   // The Indigo Art Project team: the IAP registrations and nothing else.
   iap: ['iap'],
 };
@@ -225,7 +226,7 @@ export default function App() {
         <div className="px-8 py-8">
           {page === 'dashboard' && <Dashboard />}
           {page === 'users' && <Dashboard />}
-          {page === 'tasks' && <Tasks />}
+          {page === 'tasks' && <Tasks canManage={role === 'admin' || role === 'superadmin'} />}
           {page === 'submissions' && (
             <TaskSubmissions onPendingCountChange={setPendingSubmissionsCount} />
           )}
