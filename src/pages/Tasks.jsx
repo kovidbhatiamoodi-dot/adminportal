@@ -329,7 +329,7 @@ function TaskForm({ genres, editingTask, onCreated, onUpdated, onCancelEdit }) {
   );
 }
 
-export default function Tasks({ canManage = true }) {
+export default function Tasks({ canEdit = true, canDelete = true }) {
   const [tasks, setTasks] = useState([]);
   const [genres, setGenres] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -477,7 +477,7 @@ export default function Tasks({ canManage = true }) {
                       )}
                     </td>
                     <td className="px-4 py-3 pr-6 text-right whitespace-nowrap">
-                      {canManage && (<>
+                      {canEdit && (
                       <button
                         onClick={() => setEditingTask(task)}
                         className="text-slate-500 hover:text-indigo-400 transition-colors p-1.5"
@@ -487,6 +487,8 @@ export default function Tasks({ canManage = true }) {
                           <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                       </button>
+                      )}
+                      {canDelete && (
                       <button
                         onClick={() => handleDelete(task)}
                         disabled={deletingId === task._id}
@@ -501,7 +503,7 @@ export default function Tasks({ canManage = true }) {
                           </svg>
                         )}
                       </button>
-                      </>)}
+                      )}
                     </td>
                   </tr>
                 ))}
