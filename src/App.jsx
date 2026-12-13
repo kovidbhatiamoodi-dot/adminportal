@@ -35,15 +35,12 @@ const PAGES_BY_ROLE = {
   superadmin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'multicity', 'compi-portal', 'pronites', 'points', 'iap'],
   admin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'iap'],
   coordinator: ['submissions'],
-  // compi and informal open the SAME page. They are not the same data: the
-  // backend scopes every multicity query by role, so compi gets everything
-  // except the informal competitions and informal gets only those. The
-  // page cannot tell the difference, and does not need to.
+  // compi and informal open the SAME pages and, since 13 Dec 2026, see the
+  // SAME data: the backend merged the two, so both get compi + informals on
+  // multicity and on the compi-portal (everything except Vogue).
   //
   // 'compi-portal' (registrations from the /competitions page) is compi,
   // informal and superadmin only; admin is left off and the backend refuses it.
-  // Same split as multicity: informal sees only Hysteria, She's Got The
-  // Look, Mr & Ms Indigo, Cosplay and MI Got Talent there, compi sees everything else.
   //
   // The first entry is the landing page after sign-in (see applySession), so
   // the compi-portal page leads and multicity is one tap away in the sidebar.

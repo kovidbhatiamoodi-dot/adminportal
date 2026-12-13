@@ -179,7 +179,7 @@ const ROLE_BRANDING = {
   compi: {
     title: 'Multicity Compi',
     fallbackUser: 'Compi',
-    access: 'Compi portal + Multicity (excl. informals)',
+    access: 'Compi portal + Multicity (compi + informals)',
     logo: 'from-rose-500 to-orange-600 shadow-rose-500/30',
     name: 'text-rose-300',
   },
@@ -197,13 +197,13 @@ const ROLE_BRANDING = {
     logo: 'from-pink-500 to-rose-600 shadow-pink-500/30',
     name: 'text-pink-300',
   },
-  // Its own colour for the same reason compi has one: informals sees the same
-  // screen as compi over a different slice of the same collection, and the one
-  // thing that must never be ambiguous is which slice is on screen.
+  // Since 13 Dec 2026 informals and compi are merged: both see compi + informals
+  // (everything except Vogue). Kept as its own entry so the login still shows
+  // which account is signed in.
   informal: {
     title: 'Multicity Informals',
     fallbackUser: 'Informals',
-    access: 'Hysteria · SGTL · Mr & Miss Indigo · Cosplay · MIGT',
+    access: 'Compi portal + Multicity (compi + informals)',
     logo: 'from-violet-500 to-fuchsia-600 shadow-violet-500/30',
     name: 'text-violet-300',
   },
