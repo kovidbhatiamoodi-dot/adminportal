@@ -15,6 +15,7 @@ import InfluencerRegistrations from './pages/InfluencerRegistrations';
 import PronitesRegistrations from './pages/PronitesRegistrations';
 import AddPoints from './pages/AddPoints';
 import IapRegistrations from './pages/IapRegistrations';
+import Brands from './pages/Brands';
 import Sidebar from './components/Sidebar';
 import { api } from './api';
 
@@ -32,7 +33,7 @@ import { api } from './api';
 // 'acco' (accommodation registrations, hospitality's sheet) follows the same rule,
 // and so does 'cl' (Contingent Leader applications from the /cl portal).
 const PAGES_BY_ROLE = {
-  superadmin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'multicity', 'compi-portal', 'pronites', 'points', 'iap'],
+  superadmin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'multicity', 'compi-portal', 'pronites', 'points', 'iap', 'brands'],
   admin: ['dashboard', 'users', 'threads', 'tasks', 'submissions', 'pr', 'pr-portal', 'acco', 'cl', 'aadhaar', 'influencer', 'iap'],
   coordinator: ['submissions'],
   // compi and informal open the SAME pages and, since 13 Dec 2026, see the
@@ -59,7 +60,8 @@ const PAGES_BY_ROLE = {
   // The points team: adding points by MI number, plus adding and deleting
   // tasks (editing existing tasks stays admin-only) — no registrations,
   // counts or exports.
-  points: ['points', 'tasks'],
+  // 'brands' = the Brands panel on the CCP home page (OCs + points only).
+  points: ['points', 'tasks', 'brands'],
   // The Indigo Art Project team: the IAP registrations and nothing else.
   iap: ['iap'],
 };
@@ -78,6 +80,7 @@ const PAGE_TITLES = {
   threads:     '💬 Thread Moderation',
   multicity:   '📍 Multicity Registrations',
   'compi-portal': '🏆 Competitions Portal Registrations',
+  brands:      '🏷️ CCP Brands',
   pronites:    '🎸 Livewire + Soulstrings Registrations',
   points:      '➕ Add Points',
   iap:         '🎨 IAP Registrations',
@@ -248,6 +251,7 @@ export default function App() {
           {page === 'pronites' && <PronitesRegistrations />}
           {page === 'points' && <AddPoints />}
           {page === 'iap' && <IapRegistrations />}
+          {page === 'brands' && <Brands />}
         </div>
       </main>
     </div>

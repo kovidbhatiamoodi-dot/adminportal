@@ -141,7 +141,33 @@ const pronitesFilterParams = (filters = {}) => {
   return params;
 };
 
+// Turns a backend path such as /api/v1/brands/img/x.webp into a full URL.
+export const assetUrl = (path) =>
+  !path || /^https?:/i.test(path) ? path : `${API_BASE_URL}${path}`;
+
+// FormData bodies must not get headers()'s JSON content type: the browser sets
+// the multipart boundary itself.
+const brandForm = ({ file, link, order, active } = {}) => {
+  const body = new FormData();
+  if (file) body.append('image', file);
+  if (link !== undefined) body.append('link', link);
+  if (order !== undefined) body.append('order', String(order));
+  if (active !== undefined) body.append('active', String(active));
+  return body;
+};
+const authOnly = () => (getToken() ? { Authorization: `Bearer ${getToken()}` } : {});
+
 export const api = {
+  // ── CCP home page "Brands" panel (OCs + points team) ──
+  getBrands: () =>
+    fetch(`${BASE_URL}/brands`, { headers: headers() }).then(handleResponse),
+  createBrand: (fields) =>
+    fetch(`${BASE_URL}/brands`, { method: 'POST', headers: authOnly(), body: brandForm(fields) }).then(handleResponse),
+  updateBrand: (id, fields) =>
+    fetch(`${BASE_URL}/brands/${id}`, { method: 'PATCH', headers: authOnly(), body: brandForm(fields) }).then(handleResponse),
+  deleteBrand: (id) =>
+    fetch(`${BASE_URL}/brands/${id}`, { method: 'DELETE', headers: headers() }).then(handleResponse),
+
   login: (username, password) =>
     fetch(`${BASE_URL}/login`, {
       method: 'POST',
