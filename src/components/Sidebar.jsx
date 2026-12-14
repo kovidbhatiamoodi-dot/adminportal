@@ -273,7 +273,7 @@ export default function Sidebar({
   return (
     <aside className="fixed left-0 top-0 h-screen w-64 bg-[#111118] border-r border-white/[0.07] flex flex-col z-50">
       {/* Logo */}
-      <div className="px-6 py-6 border-b border-white/[0.07]">
+      <div className="shrink-0 px-6 py-6 border-b border-white/[0.07]">
         <div className="flex items-center gap-3">
           <div className={`w-9 h-9 rounded-xl bg-gradient-to-br flex items-center justify-center shadow-lg ${brand.logo}`}>
             <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -289,8 +289,8 @@ export default function Sidebar({
         </div>
       </div>
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-5 space-y-1">
+      {/* Nav — scrolls on its own when a role has more pages than fit (superadmin) */}
+      <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-5 space-y-1">
         {visibleItems.map((item) => {
           const isActive = active === item.id;
           return (
@@ -332,7 +332,7 @@ export default function Sidebar({
       </nav>
 
       {/* Logout */}
-      <div className="px-3 py-5 border-t border-white/[0.07]">
+      <div className="shrink-0 px-3 py-5 border-t border-white/[0.07]">
         <div className="bg-white/[0.03] rounded-xl px-4 py-3 mb-3">
           <p className="text-xs text-slate-500 mb-0.5">Signed in as</p>
           <p className={`text-sm font-semibold ${brand.name}`}>
